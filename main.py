@@ -50,9 +50,15 @@ def txt_parse(filename):
                     Edges[o] = {}
                 Edges[o][d] = cost
                 continue
+
+            elif Mode == "Origin":
+                Origin = int(line.strip())
+                continue
+
+            elif Mode == "Destinations":
+                Destinations = [int(n.strip()) for n in line.split(";")]
             
-            
-    print("NODES:", Node,"\nNODE_ID:", node_id, "\nCOORDINATES:", x, y)
+    print("NODES:", Node)
     print("EDGES:", Edges)
     print("ORIGIN:", Origin)
     print("DESTINATION:", Destinations)
