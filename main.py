@@ -1,5 +1,6 @@
 import sys
 from dfs import dfs
+from bfs import bfs
 
 def txt_parse(filename):
     Node = {}
@@ -76,8 +77,16 @@ def main():
 
     goal, path, count = dfs(Origin, Destinations, Edges)
 
-    if method == "DFS":
+    if method == str.casefold("DFS"):
         goal, path, count = dfs(Origin, Destinations, Edges)
+        if goal is None:
+            print("No path found")
+        else:
+            print(f"{filename} {method}")
+            print(f"{goal} {count}")
+            print(" -> ".join(str(n) for n in path))
+    elif method == str.casefold("BFS"):
+        goal, path, count = bfs(Origin, Destinations, Edges)
         if goal is None:
             print("No path found")
         else:
