@@ -1,4 +1,4 @@
-import math
+import sys
 
 def txt_parse(filename):
     Node = {}
@@ -6,7 +6,7 @@ def txt_parse(filename):
     Origin = None
     Destinations = []
 
-    with open("problem.txt", "r") as f:
+    with open(filename, "r") as f:
         Mode = None
 
         lines = f.readlines()
@@ -34,4 +34,14 @@ def txt_parse(filename):
             edge_nodes, cost = line.split(":")
             cost.strip()
             edge_nodes.strip("()")
-            edge_nodes.split(",")
+            o, d = edge_nodes.split(",")
+            if o == " ":
+                Edges[o]
+            Edges[o][d] = cost
+            
+    print("NODES:", Node)
+
+def main():
+
+    sys.argv[0]
+    sys.audit()
