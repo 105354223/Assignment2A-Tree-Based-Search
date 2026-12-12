@@ -1,4 +1,5 @@
 import sys
+from dfs import dfs
 
 def txt_parse(filename):
     Node = {}
@@ -57,19 +58,32 @@ def txt_parse(filename):
 
             elif Mode == "Destinations":
                 Destinations = [int(n.strip()) for n in line.split(";")]
+
+    return Node, Edges, Origin, Destinations
             
-    print("NODES:", Node)
-    print("EDGES:", Edges)
-    print("ORIGIN:", Origin)
-    print("DESTINATION:", Destinations)
+    #print("NODES:", Node)
+    #print("EDGES:", Edges)
+    #print("ORIGIN:", Origin)
+    #print("DESTINATION:", Destinations)
 
 
 def main():
 
-    #sys.argv[0]
     filename = sys.argv[1]
+    method = sys.argv[2]
 
-    txt_parse(filename)
+    Node, Edges, Origin, Destinations = txt_parse(filename)
+
+    goal, path, count = dfs(Origin, Destinations, Edges)
+
+    if method == "DFS":
+        goal, path, count = dfs(Origin, Destinations, Edges)
+        if goal is None:
+            print("No path found")
+        else:
+            print(f"{filename} {method}")
+            print(f"{goal} {count}")
+            print(" -> ".join(str(n) for n in path))
 
 if __name__ == "__main__":
     main()
