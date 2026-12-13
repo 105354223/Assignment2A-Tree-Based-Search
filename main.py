@@ -3,6 +3,7 @@ from dfs import dfs
 from bfs import bfs
 from gbfs import gbfs
 from astar import astar
+from ucs import ucs
 
 def txt_parse(filename):
     Node = {}
@@ -108,6 +109,14 @@ def main():
         if goal is None:
             print("No path found")
         else: 
+            print(f"{filename} {method}")
+            print(f"{goal} {count}")
+            print(" -> ".join(str(n) for n in path))
+    elif method == str.casefold("UCS"):
+        goal, path, count = ucs(Origin, Destinations, Node, Edges)
+        if goal is None:
+            print("No path found")
+        else:
             print(f"{filename} {method}")
             print(f"{goal} {count}")
             print(" -> ".join(str(n) for n in path))
