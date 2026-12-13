@@ -36,7 +36,7 @@ def gbfs(Origin, Destinations, Node, Edges):
             continue
 
         for Neighbor in sorted(Edges[Current].keys()):
-            if Neighbor is not Visited:
+            if Neighbor not in Visited:
                 h_neighbor = heuristic(Neighbor, Node, Destinations)
                 new_path = Path + [Neighbor]
                 heapq.heappush(frontier, (h_neighbor, Neighbor, new_path))
