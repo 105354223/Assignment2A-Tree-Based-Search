@@ -2,6 +2,7 @@ import sys
 from dfs import dfs
 from bfs import bfs
 from gbfs import gbfs
+from astar import astar
 
 def txt_parse(filename):
     Node = {}
@@ -99,6 +100,14 @@ def main():
         if goal is None:
             print("No path found")
         else:
+            print(f"{filename} {method}")
+            print(f"{goal} {count}")
+            print(" -> ".join(str(n) for n in path))
+    elif method == str.casefold("ASTAR"):
+        goal, path, count = astar(Origin, Destinations, Node, Edges)
+        if goal is None:
+            print("No path found")
+        else: 
             print(f"{filename} {method}")
             print(f"{goal} {count}")
             print(" -> ".join(str(n) for n in path))
