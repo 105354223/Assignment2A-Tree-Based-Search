@@ -112,14 +112,6 @@ def main():
             print(f"{filename} {method}")
             print(f"{goal} {count}")
             print(" -> ".join(str(n) for n in path))
-    elif method == str.casefold("UCS"):
-        goal, path, count = ucs(Origin, Destinations, Node, Edges)
-        if goal is None:
-            print("No path found")
-        else:
-            print(f"{filename} {method}")
-            print(f"{goal} {count}")
-            print(" -> ".join(str(n) for n in path))
 
 if __name__ == "__main__":
     main()
