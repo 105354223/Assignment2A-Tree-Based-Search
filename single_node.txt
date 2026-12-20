@@ -1,0 +1,12 @@
+Nodes:
+1: (0,0)
+
+
+Edges: 
+(0,0): 1
+
+Origin: 
+1
+Destinations: 
+1 
+
