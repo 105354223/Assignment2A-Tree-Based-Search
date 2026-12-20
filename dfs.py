@@ -22,9 +22,8 @@ def dfs(Origin, Destinations, edges):
             continue
 
         for neighbor in sorted(edges[current].keys()):
-            if neighbor is not Visited:
+            if neighbor not in Visited:
                 new_path = path + [neighbor]
                 Stack.append(new_path)
                 Nodes_Created += 1
-
     return None, [], Nodes_Created
