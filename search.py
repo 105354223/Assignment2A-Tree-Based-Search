@@ -3,7 +3,6 @@ from dfs import dfs
 from bfs import bfs
 from gbfs import gbfs
 from astar import astar
-from ucs import ucs
 
 def txt_parse(filename):
     Node = {}
