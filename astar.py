@@ -1,7 +1,7 @@
 import heapq
 import math
 
-def heuristic(node, Node, Destinations):
+def heuristic(node, Node, Destinations, weight=1.0):
     x, y = Node[node]
     best = float('inf')
     for d in Destinations:
@@ -9,7 +9,7 @@ def heuristic(node, Node, Destinations):
         dist = math.sqrt((x - dx)**2 + (y - dy)**2)
         if dist < best:
             best = dist
-        return best
+    return best * weight
 
 def astar(Origin, Destinations, Node, Edges):
     
@@ -36,7 +36,7 @@ def astar(Origin, Destinations, Node, Edges):
             continue
 
         for Neighbor in sorted(Edges[Current].keys()):
-            h_Neighbor = heuristic(Neighbor, Node, Destinations)
+            h_Neighbor = heuristic(Neighbor, Node, Destinations, weight=0)
             new_path = Path + [Neighbor]
             new_g = g + Edges[Current][Neighbor]
             new_f = new_g + h_Neighbor

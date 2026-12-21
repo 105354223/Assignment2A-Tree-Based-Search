@@ -9,7 +9,7 @@ def heuristic(node, Node, Destinations):
         dist = math.sqrt((x - dx)**2 + (y - dy)**2)
         if dist < best:
             best = dist
-        return best
+    return best
 
 def gbfs(Origin, Destinations, Node, Edges):
     
